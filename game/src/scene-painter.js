@@ -208,8 +208,10 @@ function paintBoat(ctx, s) {
   ctx.fillStyle = "rgba(242,212,146,0.85)";
   ctx.fill();
   ctx.fillStyle = "#2e1a0c";
-  ctx.font = "bold 18px Georgia, serif";
-  ctx.fillText("MORNING STAR", 58, 96);
+  ctx.font = "bold 13px Georgia, serif";
+  ctx.textAlign = "left";
+  ctx.fillText("MORNING", 44, 90);
+  ctx.fillText("STAR", 44, 106);
   if (!s.flags.ropeTaken) {
     ctx.strokeStyle = "#c9a86a";
     ctx.lineWidth = 5;
@@ -305,23 +307,24 @@ function paintNoticeBoard(ctx, s) {
   ctx.save();
   ctx.translate(120, 420);
   ctx.fillStyle = "#3d2a20";
-  ctx.fillRect(-8, 30, 14, 100);
+  ctx.fillRect(-60, 30, 14, 100);
   ctx.fillStyle = "#6e4a32";
-  ctx.fillRect(-62, -62, 124, 100);
+  ctx.fillRect(-66, -62, 132, 100);
   ctx.strokeStyle = "#2e1a0c"; ctx.lineWidth = 3;
-  ctx.strokeRect(-62, -62, 124, 100);
+  ctx.strokeRect(-66, -62, 132, 100);
   ctx.fillStyle = "#f2d492";
-  ctx.fillRect(-50, -52, 100, 84);
+  ctx.fillRect(-54, -52, 108, 84);
   ctx.fillStyle = "#1b2340";
   ctx.font = "bold 19px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText("FERRY", 0, -28);
   ctx.font = "16px Georgia, serif";
   ctx.fillText("dawn 06:12", 0, -6);
+  ctx.font = "14px Georgia, serif";
   ctx.fillText("lamp must burn", 0, 12);
   if (s.flags.ending) {
     ctx.fillStyle = "#8c4a3a";
-    ctx.font = "italic bold 14px Georgia, serif";
+    ctx.font = "italic bold 13px Georgia, serif";
     ctx.fillText("She burned. —B.", 0, 28);
   }
   ctx.restore();

@@ -171,7 +171,7 @@ function inventorySlotAt(x, y) {
 }
 
 function inventoryLayout() {
-  return { x: 560, y: 616, slot: 72, gap: 14 };
+  return { x: 560, y: 611, slot: 72, gap: 14 };
 }
 
 function dialogueChoiceAt(x, y) {
@@ -405,7 +405,7 @@ function drawInventory(ctx, s) {
       ctx.fillStyle = "#f7e8c0";
       ctx.font = "bold 19px Georgia, serif";
       ctx.textAlign = "center";
-      ctx.fillText(ITEMS[s.inventory[i]].name, sx + layout.slot / 2, layout.y + layout.slot + 24);
+      ctx.fillText(ITEMS[s.inventory[i]].name, sx + layout.slot / 2, layout.y + layout.slot + 16);
       ctx.textAlign = "left";
       ctx.fillStyle = "#f7c873";
       ctx.font = "bold 20px Georgia, serif";
@@ -522,9 +522,9 @@ function drawEpilogue(ctx, s) {
   wrapText(body, 660, "26px Georgia, serif").forEach((line, i) => {
     ctx.fillText(line, 680, 182 + i * 36);
   });
-  ctx.font = "bold 24px Georgia, serif";
+  ctx.font = "bold 22px Georgia, serif";
   ctx.fillStyle = "#8c4a3a";
-  ctx.fillText(dawn ? "Ending 1 of 2 · 7 hotspots · 1 puzzle chain · 2 endings" : "Ending 2 of 2 · 7 hotspots · 1 puzzle chain · 2 endings", 680, 282);
+  ctx.fillText(dawn ? "Ending 1 of 2 · NPC memory · combine puzzles · 2 endings · full keyboard" : "Ending 2 of 2 · NPC memory · combine puzzles · 2 endings · full keyboard", 680, 282);
   ctx.fillStyle = "#1b2340";
   ctx.beginPath();
   ctx.roundRect(530, 302, 300, 50, 12);
@@ -627,7 +627,7 @@ function applyShotState(name) {
     s.flags.lampHoisted = true;
     s.inventory = ["oilFlask", "brassKey", "hoist"];
     rememberDeed(s, "returnedGlove");
-    s.wren.x = 150; s.wren.y = 640; s.wren.facing = 1;
+    s.wren.x = 215; s.wren.y = 640; s.wren.facing = 1;
     sayLine(s, "climax");
     s.dialogue.shown = s.dialogue.line.length;
     s.dialogue.focusChoice = 0;
